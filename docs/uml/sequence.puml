@@ -1,0 +1,20 @@
+@startuml
+title Sequence Diagram Pengajuan Peminjaman
+
+actor Peminjam
+participant "JadwalPeminjaman" as Jadwal
+participant "Peminjaman" as Pinjam
+participant "PeminjamanDAO" as DAO
+
+Peminjam -> Jadwal: ajukan(peminjaman)
+Jadwal -> Jadwal: bentrok(peminjaman)
+
+alt Pengajuan berhasil
+    Jadwal -> DAO: simpan(peminjaman)
+    DAO --> Jadwal: data tersimpan
+    Jadwal --> Peminjam: pengajuan berhasil
+else Terjadi konflik
+    Jadwal --> Peminjam: PeminjamanBentrokException
+end
+
+@enduml

@@ -1,0 +1,105 @@
+@startuml
+title Class Diagram Aset-Pinjam
+
+abstract class Aset {
+  - kode: String
+  - nama: String
+  - status: StatusAset
+  - kondisi: Kondisi
+  + bisaDipinjam(): boolean
+  + getJenis(): JenisAset
+  + hitungDenda(hariTerlambat: int): long
+}
+
+class Laptop {
+  - spesifikasi: String
+  - nomorInventaris: String
+  + getSpesifikasi(): String
+  + getNomorInventaris(): String
+  + getJenis(): JenisAset
+  + hitungDenda(hariTerlambat: int): long
+}
+
+class Ruang {
+  - kapasitas: int
+  + getKapasitas(): int
+  + getJenis(): JenisAset
+  + hitungDenda(hariTerlambat: int): long
+}
+
+class AlatLab {
+  - laboratorium: String
+  - tingkatRisiko: TingkatRisiko
+  + getLaboratorium(): String
+  + getTingkatRisiko(): TingkatRisiko
+  + getJenis(): JenisAset
+  + hitungDenda(hariTerlambat: int): long
+}
+
+class Peminjaman {
+  - id: String {readOnly}
+  - peminjam: Peminjam {readOnly}
+  - aset: Aset {readOnly}
+  - mulai: LocalDateTime {readOnly}
+  - selesai: LocalDateTime {readOnly}
+  - status: StatusPeminjaman
+  + Peminjaman(id: String, peminjam: Peminjam, aset: Aset, mulai: LocalDateTime, selesai: LocalDateTime)
+  + getId(): String
+  + getPeminjam(): Peminjam
+  + getAset(): Aset
+  + getMulai(): LocalDateTime
+  + getSelesai(): LocalDateTime
+  + getStatus(): StatusPeminjaman
+  + setStatusDariPenyimpanan(status: StatusPeminjaman): void
+  + ubahStatus(baru: StatusPeminjaman): void
+}
+enum JenisAset {
+  RUANG
+  LAPTOP
+  ALAT_LAB
+}
+
+enum Kondisi {
+  BAIK
+  RUSAK_RINGAN
+  RUSAK_BERAT
+}
+
+enum StatusAset {
+  TERSEDIA
+  DIPINJAM
+  RUSAK
+}
+enum TingkatRisiko {
+  RENDAH
+  SEDANG
+  TINGGI
+}
+
+enum StatusPeminjaman {
+  DIAJUKAN
+  DISETUJUI
+  DITOLAK
+  DIBATALKAN
+  DIPINJAM
+  TERLAMBAT
+  DIKEMBALIKAN
+}
+class Peminjam {
+  + id: String
+  + nama: String
+}
+
+Aset <|-- Laptop
+Aset <|-- Ruang
+Aset <|-- AlatLab
+
+Peminjaman "0..*" --> "1" Peminjam
+Peminjaman "0..*" --> "1" Aset
+
+Aset --> JenisAset
+Aset --> Kondisi
+Aset --> StatusAset
+AlatLab --> TingkatRisiko
+Peminjaman --> StatusPeminjaman
+@enduml
