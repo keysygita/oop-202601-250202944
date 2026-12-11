@@ -1,23 +1,43 @@
 package id.ac.upb.asetpinjam.mahasiswa;
 
-import org.junit.jupiter.api.Disabled;
+import id.ac.upb.asetpinjam.jadwal.JadwalPeminjaman;
+import id.ac.upb.asetpinjam.model.Peminjaman;
+import id.ac.upb.asetpinjam.model.Peminjam;
+import id.ac.upb.asetpinjam.model.Ruang;
+
+import java.time.LocalDateTime;
+
 import org.junit.jupiter.api.Test;
 
-/**
- * FOLDER INI MILIK ANDA. Tulis tes Anda sendiri di sini (minggu 7 dan seterusnya).
- *
- * <p>Tes dosen sengaja tidak menentukan: apakah peminjaman 09:00-11:00 dan 11:00-13:00 pada aset yang sama
- * bentrok? Putuskan, catat alasannya di docs/asumsi.md, lalu tuliskan tesnya di sini.
- * Hapus @Disabled setelah Anda mengisinya.
- *
- * <p>Syarat minggu 10: folder ini memuat minimal 8 tes (tidak termasuk contoh bawaan ini).
- */
+import static org.junit.jupiter.api.Assertions.assertFalse;
+
 class BatasBentrokTest {
 
     @Test
-    @Disabled("Isi dengan keputusan Anda tentang batas waktu bentrok")
     void selesaiSamaDenganMulai() {
-        // TODO: buat dua peminjaman pada aset yang sama, satu selesai tepat saat yang lain mulai,
-        // lalu nyatakan hasil yang Anda putuskan dengan assertThat(...).
+        Ruang ruang = new Ruang("R-01", "Ruang Kelas", 30);
+
+        Peminjam peminjam = new Peminjam("P-01", "Anggia");
+
+        Peminjaman pertama = new Peminjaman(
+                "PM-01",
+                peminjam,
+                ruang,
+                LocalDateTime.of(2026, 12, 11, 9, 0),
+                LocalDateTime.of(2026, 12, 11, 11, 0)
+        );
+
+        Peminjaman kedua = new Peminjaman(
+                "PM-02",
+                peminjam,
+                ruang,
+                LocalDateTime.of(2026, 12, 11, 11, 0),
+                LocalDateTime.of(2026, 12, 11, 13, 0)
+        );
+
+        JadwalPeminjaman jadwal = new JadwalPeminjaman(1);
+        jadwal.tambah(pertama);
+
+        assertFalse(jadwal.bentrok(kedua));
     }
 }
